@@ -1,0 +1,322 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:var(--font-sans);max-width:680px}
+.topbar{background:#0F6E56;border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.topbar h1{font-size:17px;font-weight:500;color:#E1F5EE;margin-bottom:3px}
+.topbar p{font-size:12px;color:#9FE1CB}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem}
+.nb{padding:6px 13px;border-radius:20px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.nb.on{background:#0F6E56;color:#E1F5EE;border-color:#0F6E56}
+.pg{display:none}
+.pg.on{display:block}
+.sec{margin-bottom:1.25rem}
+.sec-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;margin-bottom:8px}
+.tg{background:#E1F5EE;color:#085041}
+.ta{background:#FAEEDA;color:#633806}
+.tb{background:#E6F1FB;color:#0C447C}
+.tp{background:#EEEDFE;color:#3C3489}
+.tc{background:#FAECE7;color:#712B13}
+.row{display:flex;gap:8px;margin-bottom:7px;align-items:flex-start}
+.lbl{font-size:12px;color:var(--color-text-secondary);min-width:88px;flex-shrink:0;padding-top:1px}
+.val{font-size:13px;color:var(--color-text-primary);line-height:1.55}
+.val b{font-weight:500}
+.ul{list-style:none}
+.ul li{font-size:13px;color:var(--color-text-primary);padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.ul li:last-child{border-bottom:none}
+.dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;flex-shrink:0;margin-top:5px}
+.dot-a{background:#BA7517}
+.dot-b{background:#185FA5}
+.dot-c{background:#D85A30}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.kpi-n{font-size:20px;font-weight:500}
+.kpi-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.tl{padding-left:20px;position:relative}
+.tli{position:relative;margin-bottom:18px}
+.tli-d{position:absolute;left:-24px;top:3px;width:10px;height:10px;border-radius:50%}
+.tli-l{position:absolute;left:-19px;top:13px;bottom:-18px;width:1px;background:var(--color-border-secondary)}
+.tli-w{font-size:11px;color:var(--color-text-secondary);margin-bottom:2px}
+.tli-t{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.tli-d2{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.staff{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.staff:last-child{border-bottom:none}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.si{flex:1}
+.sn{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.sr{font-size:11px;color:var(--color-text-secondary);line-height:1.4;margin-top:1px}
+.sc{font-size:11px;padding:2px 8px;border-radius:12px}
+.bar-wrap{margin-bottom:8px}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:3px}
+.bar-track{height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.ask{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;color:var(--color-text-secondary);cursor:pointer;background:var(--color-background-primary)}
+.ask:hover{background:var(--color-background-secondary)}
+.note{background:#FAEEDA;border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:#633806;line-height:1.6;margin-top:8px}
+</style>
+
+<div class="app">
+<div class="topbar">
+  <h1>Kế hoạch tuyển sinh — Cơ sở Xuân Mai</h1>
+  <p>3 kênh triển khai · 8 tuần · Mục tiêu 300–500 lead · 45–100 học sinh mới</p>
+</div>
+
+<div class="nav">
+  <div class="nb on" onclick="show('kenh')">Kênh hoạt động</div>
+  <div class="nb" onclick="show('chbi')">Chuẩn bị</div>
+  <div class="nb" onclick="show('nhansu')">Nhân sự</div>
+  <div class="nb" onclick="show('tl')">Timeline</div>
+  <div class="nb" onclick="show('kpi')">KPI & kết quả</div>
+  <div class="nb" onclick="show('luu y')">Lưu ý</div>
+</div>
+
+<div id="kenh" class="pg on">
+  <div class="card">
+    <div class="tag tg">Kênh 1 — Liên kết chéo địa điểm</div>
+    <div class="row"><div class="lbl">Địa điểm</div><div class="val">Quán trà sữa, bể bơi, quán ăn, cửa hàng bỉm sữa, nhà sách gần khu dân cư</div></div>
+    <div class="row"><div class="lbl">Cách thức</div><div class="val">Đặt tờ rơi A5 + standee acrylic nhỏ tại quầy thu ngân. Nhân viên quán giới thiệu miệng khi khách có con nhỏ. Đổi lại trung tâm giới thiệu ngược địa điểm đó cho phụ huynh</div></div>
+    <div class="row"><div class="lbl">Thu data</div><div class="val">QR code trên tờ rơi → landing page: tên, SĐT, tuổi con → nhận ưu đãi học thử</div></div>
+    <div class="row"><div class="lbl">Ưu tiên</div><div class="val"><b>Bể bơi & cửa hàng bỉm sữa</b> — tệp phụ huynh chính xác nhất, con đúng độ tuổi</div></div>
+    <div class="row"><div class="lbl">Số đối tác</div><div class="val">Mục tiêu 15–20 địa điểm trong bán kính 5km quanh cơ sở</div></div>
+    <button class="ask" onclick="sendPrompt('Cách đàm phán với chủ quán để đặt tờ rơi và standee quảng cáo cho trung tâm tiếng Anh')">Hỏi cách đàm phán với chủ quán ↗</button>
+  </div>
+
+  <div class="card">
+    <div class="tag ta">Kênh 2 — Bốt quảng cáo trước trường học</div>
+    <div class="row"><div class="lbl">Vị trí</div><div class="val">Cổng trường tiểu học & THCS trong bán kính 3km quanh Xuân Mai</div></div>
+    <div class="row"><div class="lbl">Thiết bị</div><div class="val">Bốt di động 2×1m (khung nhôm + bạt in), vòng quay may mắn, bàn tư vấn</div></div>
+    <div class="row"><div class="lbl">Hoạt động</div><div class="val">Học sinh / phụ huynh điền phiếu thông tin → quay vòng thưởng → trúng: balo, bình nước, voucher học thử. Nhân viên tư vấn tại chỗ ngay sau khi quay</div></div>
+    <div class="row"><div class="lbl">Thời điểm</div><div class="val">Sáng: 6:45–7:30 · Trưa: 11:00–11:45 · Chiều: 16:30–17:30</div></div>
+    <div class="row"><div class="lbl">Thu data</div><div class="val">Phiếu giấy: tên học sinh, lớp, tên phụ huynh, SĐT, nhu cầu môn học → nhập CRM tối cùng ngày</div></div>
+    <div class="row"><div class="lbl">Lưu ý</div><div class="val">Xin phép chính quyền địa phương / ban quản lý khu vực trước khi dựng bốt</div></div>
+    <button class="ask" onclick="sendPrompt('Kịch bản tư vấn tại bốt trường học cho nhân viên — nên nói gì khi phụ huynh dừng lại?')">Kịch bản tư vấn tại bốt ↗</button>
+  </div>
+
+  <div class="card">
+    <div class="tag tb">Kênh 3 — Event demo tại trường mầm non</div>
+    <div class="row"><div class="lbl">Đối tượng</div><div class="val">Trẻ 4–6 tuổi chuẩn bị vào lớp 1 tại các trường mầm non quanh Xuân Mai</div></div>
+    <div class="row"><div class="lbl">Format</div><div class="val">Liên hệ BGH trường mầm non xin tổ chức buổi học thử <b>30 phút với GVNN</b> ngay tại trường. Miễn phí hoàn toàn, không ép mua. Phụ huynh ngồi quan sát</div></div>
+    <div class="row"><div class="lbl">Sau buổi học</div><div class="val">GVNN + tư vấn viên nhận xét kết quả từng trẻ · Tư vấn lộ trình học · Offer đặc biệt chỉ trong ngày: giảm học phí tháng 1 + tặng bộ học liệu</div></div>
+    <div class="row"><div class="lbl">Thu data</div><div class="val">Phiếu đăng ký sự kiện: tên trẻ, ngày sinh, tên phụ huynh, SĐT, email</div></div>
+    <div class="row"><div class="lbl">Tần suất</div><div class="val">1–2 event/tuần từ tuần 3 trở đi · Mỗi trường 1 buổi, duy trì quan hệ để tái tổ chức mỗi học kỳ</div></div>
+    <div class="row"><div class="lbl">USP</div><div class="val"><b>GVNN dạy trực tiếp</b> là điểm khác biệt mạnh nhất — phụ huynh "thấy tận mắt" → tỉ lệ chuyển đổi cao nhất trong 3 kênh</div></div>
+    <button class="ask" onclick="sendPrompt('Mẫu email hoặc nội dung liên hệ BGH trường mầm non để xin tổ chức buổi học thử tiếng Anh miễn phí')">Mẫu liên hệ BGH mầm non ↗</button>
+  </div>
+</div>
+
+<div id="chbi" class="pg">
+  <div class="sec">
+    <div class="sec-title">Vật tư & in ấn</div>
+    <div class="card">
+      <ul class="ul">
+        <li><div class="dot"></div>Tờ rơi A5 2 mặt có QR code dẫn landing page — in 500 tờ/đợt</li>
+        <li><div class="dot"></div>Standee acrylic A4 để quầy — 20 bộ cho đối tác địa điểm</li>
+        <li><div class="dot"></div>Bốt di động 2×1m (khung nhôm + bạt in logo) — 2 bộ</li>
+        <li><div class="dot"></div>Vòng quay may mắn (vật lý hoặc app tablet) — 1 bộ/bốt</li>
+        <li><div class="dot"></div>Quà tặng vòng quay: balo, bình nước in logo, voucher học thử — 200 phần</li>
+        <li><div class="dot"></div>Phiếu thông tin giấy + kẹp file + bút — 500 tờ</li>
+        <li><div class="dot"></div>Bộ học liệu tặng phụ huynh event mầm non — 100 bộ</li>
+        <li><div class="dot"></div>Banner dựng tại bốt (1.2×2.4m) — 4 tờ</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Kỹ thuật & CRM</div>
+    <div class="card">
+      <ul class="ul">
+        <li><div class="dot-b dot"></div>Landing page thu data (Google Form hoặc trang riêng) + QR code</li>
+        <li><div class="dot-b dot"></div>Google Sheet hoặc CRM đơn giản: cột nguồn kênh, ngày thu, tên, SĐT, trạng thái chăm sóc</li>
+        <li><div class="dot-b dot"></div>Zalo OA: gửi tin nhắn tự động cảm ơn sau khi phụ huynh điền form</li>
+        <li><div class="dot-b dot"></div>Kịch bản gọi điện chăm sóc lead trong 24h–72h sau thu data</li>
+        <li><div class="dot-b dot"></div>Mẫu nhắn Zalo/SMS chăm sóc tiếp theo ngày 3 và ngày 7</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Pháp lý & đối ngoại</div>
+    <div class="card">
+      <ul class="ul">
+        <li><div class="dot-a dot"></div>Xin phép UBND phường / ban quản lý khu vực để dựng bốt trước trường học</li>
+        <li><div class="dot-a dot"></div>Ký biên bản hợp tác với trường mầm non (cam kết miễn phí, không ép mua)</li>
+        <li><div class="dot-a dot"></div>Thỏa thuận hợp tác với đối tác địa điểm (quán trà sữa, bể bơi...) — có thể bằng email hoặc Zalo xác nhận</li>
+        <li><div class="dot-a dot"></div>Xác nhận lịch sẵn sàng của GVNN cho các event mầm non</li>
+        <li><div class="dot-a dot"></div>Thống nhất quy trình bảo mật thông tin phụ huynh (không bán data bên ngoài)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="nhansu" class="pg">
+  <div class="card">
+    <div class="staff">
+      <div class="av" style="background:#E1F5EE;color:#085041">TL</div>
+      <div class="si">
+        <div class="sn">Trưởng chiến dịch</div>
+        <div class="sr">Lập kế hoạch tuần, theo dõi KPI, phê duyệt chi phí, báo cáo BGĐ, xử lý phát sinh</div>
+      </div>
+      <div class="sc tg">1 người</div>
+    </div>
+    <div class="staff">
+      <div class="av" style="background:#FAEEDA;color:#633806">MK</div>
+      <div class="si">
+        <div class="sn">Nhân viên marketing / đối ngoại</div>
+        <div class="sr">Liên hệ đối tác địa điểm & trường mầm non · Thiết kế ấn phẩm · Quản lý QR, landing page, Zalo OA</div>
+      </div>
+      <div class="sc ta">1–2 người</div>
+    </div>
+    <div class="staff">
+      <div class="av" style="background:#FAECE7;color:#712B13">TV</div>
+      <div class="si">
+        <div class="sn">Nhân viên tư vấn / trực bốt</div>
+        <div class="sr">Dựng bốt, vận hành vòng quay, thu phiếu data, tư vấn tại chỗ cho phụ huynh, bàn giao lead cho CS</div>
+      </div>
+      <div class="sc tc">2–3 người</div>
+    </div>
+    <div class="staff">
+      <div class="av" style="background:#E6F1FB;color:#0C447C">GV</div>
+      <div class="si">
+        <div class="sn">Giáo viên nước ngoài (GVNN)</div>
+        <div class="sr">Dạy demo 30 phút tại trường mầm non · Tương tác thân thiện với trẻ và phụ huynh · Là USP trực tiếp của chiến dịch</div>
+      </div>
+      <div class="sc tb">1–2 người</div>
+    </div>
+    <div class="staff">
+      <div class="av" style="background:#EEEDFE;color:#3C3489">CS</div>
+      <div class="si">
+        <div class="sn">Nhân viên chăm sóc lead (CS)</div>
+        <div class="sr">Nhập data vào CRM · Gọi điện / nhắn Zalo chăm sóc trong 24–72h · Theo dõi hành trình đến khi đăng ký</div>
+      </div>
+      <div class="sc tp">1 người</div>
+    </div>
+  </div>
+  <div class="note">Tổng nhân sự: 6–9 người. Có thể dùng nhân viên kiêm nhiệm nếu cơ sở nhỏ — ưu tiên đảm bảo kênh mầm non và CS lead không bị bỏ trống.</div>
+  <button class="ask" onclick="sendPrompt('Nội dung training nhân viên trực bốt trường học — nên nói gì, không nên làm gì?')">Training nhân viên bốt ↗</button>
+</div>
+
+<div id="tl" class="pg">
+  <div class="card">
+    <div class="tl">
+      <div class="tli">
+        <div class="tli-d" style="background:#1D9E75"></div>
+        <div class="tli-l"></div>
+        <div class="tli-w">Tuần 1–2 · Chuẩn bị</div>
+        <div class="tli-t">Khởi động & thiết lập nền tảng</div>
+        <div class="tli-d2">In ấn vật tư · Thiết kế landing page + QR · Liên hệ 15–20 địa điểm đối tác · Xin phép dựng bốt · Ký kết với 2–3 trường mầm non đầu tiên · Xác nhận lịch GVNN · Tập huấn nhân viên</div>
+      </div>
+      <div class="tli">
+        <div class="tli-d" style="background:#BA7517"></div>
+        <div class="tli-l"></div>
+        <div class="tli-w">Tuần 3–4 · Đợt 1</div>
+        <div class="tli-t">Triển khai đồng loạt</div>
+        <div class="tli-d2">Đặt standee tại tất cả đối tác địa điểm · Dựng bốt trước 3–4 trường học đầu tiên (ưu tiên đầu tuần mới) · Tổ chức 2 event demo tại mầm non · Bắt đầu quy trình chăm sóc lead song song ngay từ ngày đầu</div>
+      </div>
+      <div class="tli">
+        <div class="tli-d" style="background:#185FA5"></div>
+        <div class="tli-l"></div>
+        <div class="tli-w">Tuần 5–6 · Tối ưu</div>
+        <div class="tli-t">Nhân rộng & chuyển đổi</div>
+        <div class="tli-d2">Phân tích kênh nào ra lead tốt nhất → tập trung nguồn lực vào đó · Mở thêm 2–3 event mầm non · Mở rộng địa điểm đối tác nếu cần · Push chuyển đổi từ lead tuần 3–4 (đây là nhóm đủ ấm)</div>
+      </div>
+      <div class="tli">
+        <div class="tli-d" style="background:#D85A30"></div>
+        <div class="tli-w">Tuần 7–8 · Chốt</div>
+        <div class="tli-t">Chiến dịch ưu đãi cuối & tổng kết</div>
+        <div class="tli-d2">Gửi thông báo "ưu đãi kết thúc ngày X" cho toàn bộ lead chưa chuyển đổi · Tổng hợp data · Báo cáo: tổng lead, tỉ lệ chuyển đổi theo kênh, chi phí/lead · Lập kế hoạch chiến dịch đợt 2</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="kpi" class="pg">
+  <div class="sec">
+    <div class="sec-title">Mục tiêu 8 tuần</div>
+    <div class="grid2">
+      <div class="kpi"><div class="kpi-n" style="color:#1D9E75">300–500</div><div class="kpi-l">Tổng lead thu được</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#BA7517">15–20%</div><div class="kpi-l">Tỉ lệ chuyển đổi → học sinh</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#185FA5">45–100</div><div class="kpi-l">Học sinh đăng ký mới</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#D85A30">20+</div><div class="kpi-l">Đối tác địa điểm liên kết</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Phân bổ lead theo kênh (dự kiến)</div>
+    <div class="card">
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Bốt trường học</span><span style="color:var(--color-text-primary);font-weight:500">~45%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:45%;background:#1D9E75"></div></div>
+      </div>
+      <div class="bar-wrap" style="margin-top:10px">
+        <div class="bar-label"><span>Event mầm non</span><span style="color:var(--color-text-primary);font-weight:500">~30% · chất lượng cao nhất</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:30%;background:#185FA5"></div></div>
+      </div>
+      <div class="bar-wrap" style="margin-top:10px">
+        <div class="bar-label"><span>Liên kết địa điểm</span><span style="color:var(--color-text-primary);font-weight:500">~25% · inbound tự nhiên</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:25%;background:#BA7517"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Cách đo hiệu quả từng kênh</div>
+    <div class="card">
+      <ul class="ul">
+        <li><div class="dot"></div>CRM ghi rõ cột "nguồn kênh" (bốt / mầm non / địa điểm / QR) cho mỗi lead</li>
+        <li><div class="dot"></div>Tuần 4: so sánh số lead và tỉ lệ pick up điện thoại theo kênh → tái phân bổ nhân sự</li>
+        <li><div class="dot"></div>Tuần 8: tính chi phí/lead và chi phí/học sinh đăng ký theo từng kênh</li>
+        <li><div class="dot"></div>Kênh nào chi phí/học sinh thấp nhất → ưu tiên nhân rộng đợt 2</li>
+      </ul>
+    </div>
+  </div>
+  <button class="ask" onclick="sendPrompt('Gợi ý cấu trúc file Google Sheet để quản lý lead và theo dõi tỉ lệ chuyển đổi cho chiến dịch tuyển sinh')">Mẫu Google Sheet quản lý lead ↗</button>
+</div>
+
+<div id="luu y" class="pg">
+  <div class="card">
+    <div class="tag tc">Chăm sóc lead</div>
+    <ul class="ul">
+      <li><div class="dot"></div>Gọi điện trong <b>24h đầu</b> sau thu data — tỉ lệ chuyển đổi giảm 50% nếu để quá 3 ngày</li>
+      <li><div class="dot"></div>Nhắn Zalo thay vì chỉ gọi điện — nhiều phụ huynh không bắt máy số lạ</li>
+      <li><div class="dot"></div>Tin nhắn đầu tiên: cảm ơn + nhắc lại quà/ưu đãi đã hứa → không bán hàng ngay</li>
+      <li><div class="dot"></div>Theo dõi lead ít nhất 3 lần tiếp xúc trước khi đánh dấu "không tiềm năng"</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="tag tb">Event mầm non</div>
+    <ul class="ul">
+      <li><div class="dot-b dot"></div>GVNN phải thân thiện, năng động, biết tương tác với trẻ 4–6 tuổi — đây là điểm bán hàng mạnh nhất</li>
+      <li><div class="dot-b dot"></div>Chuẩn bị bài học vui, có nhạc, trò chơi — phụ huynh xem và tự thấy hiệu quả</li>
+      <li><div class="dot-b dot"></div>Sau buổi học: nhận xét cụ thể từng trẻ (không nhận xét chung chung) → tạo cảm giác được quan tâm</li>
+      <li><div class="dot-b dot"></div>Xây quan hệ bền với BGH trường mầm non → tái tổ chức mỗi học kỳ mà không phải xin phép lại từ đầu</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="tag ta">Bốt trường học</div>
+    <ul class="ul">
+      <li><div class="dot-a dot"></div>Nhân viên phải thân thiện, chủ động nhưng <b>không chèo kéo</b> — ảnh hưởng uy tín thương hiệu</li>
+      <li><div class="dot-a dot"></div>Mặc đồng phục, mang bảng tên — tạo sự chuyên nghiệp và tin tưởng</li>
+      <li><div class="dot-a dot"></div>Tránh giờ cao điểm kẹt xe hoặc khi bảo vệ trường không cho dừng lâu → xin phép trước</li>
+      <li><div class="dot-a dot"></div>Ghi chép thời điểm nào đông phụ huynh nhất để tối ưu lịch trực tuần sau</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="tag tg">Ngân sách & tối ưu</div>
+    <ul class="ul">
+      <li><div class="dot"></div>Đo chi phí/lead theo kênh từ tuần 4 → không để ngân sách chảy vào kênh kém hiệu quả</li>
+      <li><div class="dot"></div>Quà vòng quay không cần đắt — balo nhỏ 50–80k đủ thu hút, miễn là trình bày đẹp</li>
+      <li><div class="dot"></div>Ưu đãi "chỉ trong ngày" tại event mầm non tạo urgency thực sự — cam kết và thực hiện đúng</li>
+      <li><div class="dot"></div>Liên kết địa điểm là kênh chi phí thấp nhất — đầu tư công sức đàm phán ban đầu, sau đó gần như tự chạy</li>
+    </ul>
+  </div>
+  <button class="ask" onclick="sendPrompt('Ước tính ngân sách cho chiến dịch tuyển sinh 8 tuần tại cơ sở Xuân Mai với 3 kênh trên')">Ước tính ngân sách chiến dịch ↗</button>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const ids=['kenh','chbi','nhansu','tl','kpi','luu y'];
+  document.querySelectorAll('.nb')[ids.indexOf(id)].classList.add('on');
+}
+</script>
